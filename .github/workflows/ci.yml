@@ -161,6 +161,6 @@ jobs:
             push --asset "image:${IMAGE}" --project vengeance --scanners vuln,secret --digest "$DIGEST" /w/image.json
           docker run --rm --entrypoint vengeance -e VENGEANCE_URL -e VENGEANCE_TOKEN -v "$PWD:/w" "${IMAGE}@${DIGEST}" \
             push --asset "repository:github.com/${GITHUB_REPOSITORY}" --project vengeance --scanners vuln,secret,misconfig /w/repo.json
-      - uses: sigstore/cosign-installer@v4.1.3
+      - uses: sigstore/cosign-installer@v4.1.4
       - name: Sign the image (keyless)
         run: cosign sign --yes "${IMAGE}@${{ steps.build.outputs.digest }}"
