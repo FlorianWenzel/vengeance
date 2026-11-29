@@ -25,7 +25,7 @@ jobs:
           # The pull request branch itself, not the merge commit, so the fixup can be pushed.
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.head_ref }}
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Refresh vendorHash
         run: nix run .#vendor-hash
       - name: Commit the new hash
